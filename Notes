@@ -1,0 +1,48 @@
+# AIM: A application working on ur machine, should also work on others machine.
+as some configurations of the application depends on OS and internal h/w, so its not the code, its the setup (configurational setup) which causing the problem.
+
+# One solution of this problem is: Virtualization
+
+What is Virtualization.
+
+The Hierarchy of user interacting with any system is as:
+
+User -(interact with Application)--> App -(Application interact with Host OS) --> Host OS -(OS interact with H/w) --> Hardware.
+
+In Virtualization we use two OS at the same time: **a Guest OS on top of Host OS.**
+But we can't install an OS on top another OS, bcz OS can only be installed on a h/w or machine.
+
+So we can provide something (which will behave like a h/w) b/w the Guest OS and Host OS. That something is Virtual Machine.
+
+Hierarchy:
+
+Guest OS
+    |
+Vitual Machine or Hypervisor (a s/w which fakes like its a h/w, on top of which we can install another OS)
+    |
+Host OS
+    |
+Hardware
+
+**This is called Virtualization: Installing an OS on a Virtual Machine (Hypervisor).**
+
+So instead of building the application on Host OS we can build it on Guest OS (installing web server, db).
+
+Hence the app is running on Guest OS. Now **we can share the entire Guest OS** with the running app and original configuration
+
+We can copy Guest OS.
+
+
+In the Hypervisor (VM software) they have a concept of **creating an image**.
+
+to share the guest os we need to create an image.
+
+An image is like a snapshot of guest OS. It contains OS files, installed s/w, Configurations, System settings
+
+**A guest OS image is a stored copy of a VM setup that allows to create the same env on any machine**
+
+We can share this image (which is simply a file).
+
+Problem in Virtualization: **Virtualization consume lot of memory and CPU power.**
+
+To solve Virtualization problem we use **Containerization**.
