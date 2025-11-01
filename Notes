@@ -44,5 +44,50 @@ An image is like a snapshot of guest OS. It contains OS files, installed s/w, Co
 We can share this image (which is simply a file).
 
 Problem in Virtualization: **Virtualization consume lot of memory and CPU power.**
+and also to run multiple Application we need multiple guest OS on the same hypervisor.
 
 To solve Virtualization problem we use **Containerization**.
+
+In Containerization we install some containerization software (Docker, podman) and then Docker is powerful enough to run multiple container and then in each container we can build / run an application.
+
+The container has related to run the Application. Hence we can share the container image.
+
+
+  App 1                App 2                App 3
+    |                   |                    |
+Container 1          Container 2          Container 3
+    |                   |                     |
+                      Docker
+                        |
+                       Host OS
+                        |
+                      Hardware  
+Adv: No need to install multiple OS
+
+Container are isolated from each other.
+
+
+**DOCKER**
+Docker uses some componet to achieve containerization: 
+1. Docker Engine: responsible to creating the containers, managing the containers.
+2. Image: a lightweight file of running container, we can use this image to run the container on some other machine.
+**With one Image it can run multiple container**
+
+3. Docker file: text file that contains a list of instructions for Docker to automatically build a Docker image.
+4. Docker hub: is an online storehouse (cloud storage) where Docker images are uploaded, stored, and shared.
+Docker Hub is like GitHub, but for Docker images.
+
+5. container have their own networking component.
+6. Docker provides volume to store data permanently.
+7. Docker Compose is used to run multiple containers together (using a single configuration file) / (for a single Application). 
+
+
+<!-- 
+WSL : Window Subsystem for Linux -->
+
+untill the image is not running, no container will be created for it, and once we run the image a container is created under which it is running. To delete the image we first need to delete the container.
+
+Once we pull and run an image from cl, we can verify it on docker desktop.
+To verify from cl: 
+1. $ docker ps: Shows only running containers.
+2. docker ps -a: Shows all containers (running + stopped + exited).
