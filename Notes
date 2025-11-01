@@ -90,4 +90,33 @@ untill the image is not running, no container will be created for it, and once w
 Once we pull and run an image from cl, we can verify it on docker desktop.
 To verify from cl: 
 1. $ docker ps: Shows only running containers.
-2. docker ps -a: Shows all containers (running + stopped + exited).
+2. $ docker ps -a: Shows all containers (running + stopped + exited).
+3. $ docker images: to list all images.
+4. $ docker rm <container id> : to remove the container
+5. $ docker rmi <image id> : to remove the image
+6. $ docker start <container id> : to start the container, but the container must be present
+7. $ docker create <image-name>: create a container for the image.
+
+# STEPS:
+1. search the image. $ docker search <image-name>
+2. pull the image. $ docker pull <image-name>-> (images pulled but no container is created yet)
+3. create a container. $ docker create <image id>
+4. run the container. docker start <container-id>
+5. to stop the container. $ docker stop <container-id>
+
+# To interact with docker we need a docker client in b/w user and s/w
+and the docker also interact with public/private registry
+
+user ---> docker client ---> docker ---> registry
+
+the docker contains : images, containers and **daemon**
+
+Docker Daemon: It is the background service on your machine that builds, runs, and manages containers.
+# It listens for Docker commands and handles container operations internally. 
+
+Docker API: a communication interface that allows software (like Docker CLI or other tools) to talk to the Docker Daemon.
+Commands you run in terminal use this API to communicate.
+Docker API = Language used to talk to Docker Daemon
+
+CLI sends a req. to docker daemon via docker api
+
