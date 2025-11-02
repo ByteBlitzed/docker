@@ -120,3 +120,50 @@ Docker API = Language used to talk to Docker Daemon
 
 CLI sends a req. to docker daemon via docker api
 
+
+# Running JDK inside a container:
+1. pull openjdk image
+2. run in interactive mode 
+3. run java in jshell  
+
+# HOW TO RUN SPRINGBOOT APPLICATION INSIDE A CONTAINER (USING CMDs):
+1. Build a springboot application
+2. create a .jar (Java ARchive) file, it is an executable file.
+<!-- 
+A JAR (Java ARchive) file is a packaged Java application that contains:
+✔ Compiled Java bytecode (.class files)
+✔ Libraries (if included)
+✔ Resources (images, config files, etc.)
+✔ A Manifest file that may specify the main class to run
+
+It allows easy distribution of Java applications as a single executable file. 
+
+To run a jar file:  java -jar <jar file path>
+-->
+3. pull openjdk image and run. 
+# docker run -it <image id>: Starts a container and attaches your terminal to it
+ or
+# docker run -dit <image-id>: Starts container in the background (detached). But still interactive-enabled
+
+4. check the files inside the container 
+# docker exec <container-id> ls -a: 
+This command runs ls -a inside a running container.
+docker exec → execute a command inside the running container
+
+5. check the tmp directory
+# docker exec <container-id> ls /tmp
+
+6. add the file from local machine into the container.
+# docker cp <jar file path> <destination path inside container>
+eg: docker cp target/docker-demo.jar 6d05a5ec88cb:/tmp
+
+7. create a new image from a running container
+# docker commit --change='CMD ["java","-jar","/tmp/docker-demo.jar"]' hardcore_rubin telusko/dd:v2
+<!-- 
+Breakdown:
+docker commit → save container as new image
+--change='CMD [...]' → define the startup command for that image
+hardcore_rubin → name of the running container
+telusko/dd:v2 → new image name & tag
+ -->
+To convert a running container into a ready-to-run image that automatically starts the app when launched.
