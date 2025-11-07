@@ -141,24 +141,24 @@ It allows easy distribution of Java applications as a single executable file.
 To run a jar file:  java -jar <jar file path>
 -->
 3. pull openjdk image and run. 
-# docker run -it <image id>: Starts a container and attaches your terminal to it
+# $ docker run -it <image id>: Starts a container and attaches your terminal to it
  or
-# docker run -dit <image-id>: Starts container in the background (detached). But still interactive-enabled
+# $ docker run -dit <image-id>: Starts container in the background (detached). But still interactive-enabled
 
 4. check the files inside the container 
-# docker exec <container-id> ls -a: 
+# $ docker exec <container-id> ls -a: 
 This command runs ls -a inside a running container.
 docker exec → execute a command inside the running container
 
 5. check the tmp directory
-# docker exec <container-id> ls /tmp
+# $ docker exec <container-id> ls /tmp
 
 6. add the file from local machine into the container.
-# docker cp <jar file path> <destination path inside container>
+# $ docker cp <jar file path> <destination path inside container>
 eg: docker cp target/docker-demo.jar 6d05a5ec88cb:/tmp
 
 7. create a new image from a running container
-# docker commit --change='CMD ["java","-jar","/tmp/docker-demo.jar"]' hardcore_rubin telusko/dd:v2
+# $ docker commit --change='CMD ["java","-jar","/tmp/docker-demo.jar"]' hardcore_rubin telusko/dd:v2
 <!-- 
 Breakdown:
 docker commit → save container as new image
@@ -166,4 +166,34 @@ docker commit → save container as new image
 hardcore_rubin → name of the running container
 telusko/dd:v2 → new image name & tag
  -->
+
+inside the CMD []: we write the command to run .jar file as the entry point of container.
 To convert a running container into a ready-to-run image that automatically starts the app when launched.
+
+# $ docker run telusko/dd:v2
+Docker does start the application inside the container, and any service inside it (e.g., running on port 8080) will be accessible only on Docker's internal network, not on your host system
+
+# $ docker run -p 8080:8080 telusko/dd:v2
+explicitly publish the port using -p option like
+
+
+##  INSTEAD OF USING ALL THESE CMDs ALL THE TIME WE CAN USE DOCKERFILE TO CREATE IMAGE.
+
+create a dockerfile:
+FROM openjdk
+ADD target/docker-demo.jar docker-demo.jar
+ENTRYPOINT ["java", "-jar", "/docker-demo.jar"]
+
+after creating docker file.
+# $ docker build -t telusko/docker-demo:v3 .
+# $ docker build -t <image-name: tag> <build-context>
+
+build context = . 
+The . means you are sending the current directory (your project folder) to the Docker engine. This folder contents are called the build context.
+
+Build Context = All the files and folders that Docker can access during build
+
+
+
+# How to run multiple containers in an application:
+eg: one for web app service and other for db.
