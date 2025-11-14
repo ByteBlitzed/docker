@@ -185,6 +185,7 @@ ADD target/docker-demo.jar docker-demo.jar
 ENTRYPOINT ["java", "-jar", "/docker-demo.jar"]
 
 after creating docker file.
+-> TO CREATE IMAGE.
 # $ docker build -t telusko/docker-demo:v3 .
 # $ docker build -t <image-name: tag> <build-context>
 
@@ -193,7 +194,50 @@ The . means you are sending the current directory (your project folder) to the D
 
 Build Context = All the files and folders that Docker can access during build
 
+# docker run -p 8080:8080 <image>
 
 
 # How to run multiple containers in an application:
-eg: one for web app service and other for db.
+eg: one for web app service and other for db (postgres).
+
+step 1. Build a running spring web app.
+step 2. create a jar file.
+step 3. create a dockerfile.
+# This dockerfile is to create an image of the application not DB. Hence to run multiple container we will use docker-compose.
+
+step 4. create another file docker-compose.yml
+<!-- 
+version: "3.7"
+
+services:
+  app:
+    build: . (path of the dockerfile)
+    ports:
+      - "8080:8080"  (Host machine port : Container port)
+    networks: 
+      - new-network (Connect the app container to a custom Docker network so it can talk to the database.)
+
+  postgres:
+    image: postgres:latest (Pull the official PostgreSQL image from Docker Hub.)
+
+    environment:  (IMPORTANT: These must match Spring Boot’s application.properties.)
+      POSTGRES_USER: rajat
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: telusko
+    ports:
+      - "5433:5432"
+    networks:
+      - new-network (Connect Postgres to the same network as the app.)
+
+
+networks:  (Creates a custom Docker network)
+  new-network:
+    driver: bridge
+ -->
+
+# Everything under services: describes the containers you want to run.
+
+Step 5. run  $ docker-compose up --build
+
+
+$ docker compose down: to stop and remove containers, network
