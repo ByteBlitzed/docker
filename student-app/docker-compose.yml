@@ -1,0 +1,31 @@
+version: "3.7"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - new-network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: rajat
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: telusko
+    ports:
+      - "5433:5432"
+    networks:
+      - new-network
+    volumes:
+      - docker-student-data:/var/lib/postgresql
+
+
+networks:
+  new-network:
+    driver: bridge
+
+
+volumes:
+  docker-student-data:

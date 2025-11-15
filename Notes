@@ -240,4 +240,55 @@ networks:  (Creates a custom Docker network)
 Step 5. run  $ docker-compose up --build
 
 
-$ docker compose down: to stop and remove containers, network
+$ docker compose down: to stop and remove containers, network.
+
+
+
+# Problem: When we add data in the db and restart the container. It losses the previous data.
+To solve this problem: we must store the data on the system.
+
+Using docker volume:
+
+Inside docker-compose.yml add volume:
+volumes:
+  docker-student-data:
+
+then mentione the volume in database service:
+  volumes:
+    - docker-student-data:/var/lib/postgresql
+
+
+docker-compose.yml:
+version: "3.7"
+
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    networks:
+      - new-network
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: rajat
+      POSTGRES_PASSWORD: 1234
+      POSTGRES_DB: telusko
+    ports:
+      - "5433:5432"
+    networks:
+      - new-network
+    volumes:
+      - docker-student-data:/var/lib/postgresql
+
+
+networks:
+  new-network:
+    driver: bridge
+
+
+volumes:
+  docker-student-data:
+
+
